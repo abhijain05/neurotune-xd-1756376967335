@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.EmployeeDirectoryView"
+  displayBlock="true">
+  <Page title="EmployeeDirectoryView" enableScrolling="true">
+    <content>
+      <Page id="page_c7l4i6ov" title="EmployeeDirectory">
+        <form:SimpleForm id="simpleform_bwtf3qfn" editable="true" layout="ResponsiveGridLayout">
+          <Button id="button_q3qrsoi8" text="Add Employee" type="Emphasized"/>
+        </form:SimpleForm>
+      </Page>
+    </content>
+  </Page>
+</mvc:View>

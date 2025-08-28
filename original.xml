@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="EmployeeDirectoryView">
+    <Title>Employee Directory</Title>
+    <FormContainer id="mainForm">
+      <FormElement id="searchElement">
+        <Label text="Search Employee:" id="searchLabel"/>
+        <InputField id="searchField" value="{/searchString}"/>
+      </FormElement>
+      <Table id="employeeTable" visibleRowCount="10">
+        <Columns>
+          <Column id="colEmpID">
+            <Label text="Employee ID"/>
+            <Field id="fieldEmpID" value="{/employeeData/EmployeeID}"/>
+          </Column>
+          <Column id="colName">
+            <Label text="Name"/>
+            <Field id="fieldName" value="{/employeeData/Name}">
+              <!-- Status Icon -  This requires custom implementation in the controller -->
+              <text>{/employeeData/Name}  {/employeeData/IsActive}</text> </Field>
+          </Column>
+          <Column id="colDept">
+            <Label text="Department"/>
+            <Field id="fieldDept" value="{/employeeData/Department}"/>
+          </Column>
+          <Column id="colEmail">
+            <Label text="Email"/>
+            <Field id="fieldEmail" value="{/employeeData/Email}"/>
+          </Column>
+        </Columns>
+      </Table>
+      <FormElement id="addButtonElement">
+        <Button text="Add Employee" id="addEmployeeButton" pressed="onAddEmployeePressed"/>
+      </FormElement>
+      <MessageArea id="messageArea"/>
+    </FormContainer>
+  </View>
+  <Controller name="EmployeeDirectoryViewController">
+    <method name="onAddEmployeePressed">
+      <!-- Implementation to open add employee dialog -->
+      <source>
+        <![CDATA[
+          // Implement logic to open the add employee dialog.
+          // This might involve navigating to a new view or opening a popup.
+        ]]>
+      </source>
+    </method>
+    <method name="handleSearch">
+      <!-- Implementation for search functionality -->
+      <source>
+        <![CDATA[
+          // Implement search logic based on the value in searchField.
+          // Update the /employeeData context node with the filtered data.
+        ]]>
+      </source>
+    </method>
+    <context>
+      <node name="employeeData">
+        <attribute name="EmployeeID" type="String"/>
+        <attribute name="Name" type="String"/>
+        <attribute name="Department" type="String"/>
+        <attribute name="Email" type="String"/>
+        <attribute name="IsActive" type="String"/>  <!-- For status icon -->
+      </node>
+      <node name="searchString" type="String"/>
+    </context>
+
+    <!-- Sample Data (for testing purposes) -->
+    <wdcData>
+      <employeeData>
+        <EmployeeID>123</EmployeeID>
+        <Name>John Doe</Name>
+        <Department>IT</Department>
+        <Email>john.doe@example.com</Email>
+        <IsActive>true</IsActive>
+      </employeeData>
+      <employeeData>
+        <EmployeeID>456</EmployeeID>
+        <Name>Jane Smith</Name>
+        <Department>HR</Department>
+        <Email>jane.smith@example.com</Email>
+        <IsActive>false</IsActive>
+      </employeeData>
+    </wdcData>
+
+
+  </Controller>
+</WebDynpro>
